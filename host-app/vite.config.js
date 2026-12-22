@@ -10,6 +10,7 @@ export default defineConfig({
       name: "host_app",
       exposes: {
         "./cartSlice": "./src/store/cartSlice.js",
+        "./authSlice": "./src/store/authSlice.js",
       },
       filename: "remoteEntry.js",
       remotes: {
@@ -28,6 +29,11 @@ export default defineConfig({
           name: "cart_app",
           entry: "http://localhost:5003/remoteEntry.js",
         },
+        checkout: {
+          type: "module",
+          name: "checkout_app",
+          entry: "http://localhost:5004/remoteEntry.js",
+        },
       },
       // shared: ["react", "react-dom"],
       shared: {
@@ -41,6 +47,9 @@ export default defineConfig({
           requiredVersion: "^19.3.1",
         },
         "react-redux": {
+          singleton: true,
+        },
+        "react-router-dom": {
           singleton: true,
         },
       },

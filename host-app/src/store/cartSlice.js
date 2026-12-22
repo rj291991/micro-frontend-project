@@ -14,8 +14,11 @@ export const cartSlice = createSlice({
         state.count -= 1;
       }
     },
+    resetCart: (state) => {
+      state.count = 0;
+    },
   },
 });
 
-export const { addToCart, removeToCart } = cartSlice.actions;
+export const { addToCart, removeToCart, resetCart } = cartSlice.actions;
 export default cartSlice.reducer;
