@@ -27,3 +27,6 @@ function App() {
 }
 
 export default App;
+
+
+//Lifting State Up is a React pattern where shared state is moved to the closest common parent component and passed down to child components through props.
