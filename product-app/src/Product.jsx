@@ -1,11 +1,8 @@
-import { useCart } from "host/CartContext";
-
-export default function Product() {
-  const { addToCart } = useCart();
+export default function Product({ onAddToCart }) {
   return (
     <div>
       <h2>Laptop</h2>
-      <button onClick={addToCart}>add to cart</button>
+      <button onClick={() => onAddToCart?.()}>add to cart</button>
     </div>
   );
 }

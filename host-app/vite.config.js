@@ -8,10 +8,7 @@ export default defineConfig({
     react(),
     federation({
       name: "host_app",
-      filename: "remoteEntry.js",
-      exposes: {
-        "./CartContext": "./src/context/CartContext.jsx",
-      },
+      // filename: "remoteEntry.js",
       remotes: {
         header: {
           type: "module",

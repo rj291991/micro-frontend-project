@@ -1,7 +1,3 @@
-import { useCart } from "host/CartContext";
-
-export default function Header() {
-  const { count } = useCart();
-
+export default function Header({ count = 0 }) {
   return <>Header | Cart : {count}</>;
 }

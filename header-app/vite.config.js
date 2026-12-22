@@ -12,13 +12,13 @@ export default defineConfig({
       exposes: {
         "./Header": "./src/Header.jsx",
       },
-      remotes: {
-        host: {
-          type: "module",
-          name: "host_app",
-          entry: "http://localhost:5000/remoteEntry.js",
-        },
-      },
+      // remotes: {
+      //   host: {
+      //     type: "module",
+      //     name: "host_app",
+      //     entry: "http://localhost:5000/remoteEntry.js",
+      //   },
+      // },
       // shared: ['react', 'react-dom'],
       shared: {
         react: {
@@ -42,7 +42,7 @@ export default defineConfig({
   server: {
     port: 5001,
     strictPort: true,
-    origin: "http://localhost:5001",
+    // origin: "http://localhost:5001",
   },
 
   // preview: {
