@@ -1,8 +1,15 @@
-export default function Product({ onAddToCart }) {
+import { useDispatch } from "react-redux";
+import { addToCart,removeToCart } from "host/cartSlice";
+
+export default function Product() {
+  const dispatch = useDispatch();
+
   return (
     <div>
-      <h2>Laptop</h2>
-      <button onClick={() => onAddToCart?.()}>add to cart</button>
+      <h2>Product Application</h2>
+      <button onClick={() => dispatch(addToCart())}>Add to Cart</button>
+
+      <button onClick={() => dispatch(removeToCart())}>remove Cart</button>
     </div>
   );
 }

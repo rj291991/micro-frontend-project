@@ -8,7 +8,10 @@ export default defineConfig({
     react(),
     federation({
       name: "host_app",
-      // filename: "remoteEntry.js",
+      exposes: {
+        "./cartSlice": "./src/store/cartSlice.js",
+      },
+      filename: "remoteEntry.js",
       remotes: {
         header: {
           type: "module",
@@ -19,6 +22,11 @@ export default defineConfig({
           type: "module",
           name: "product_app",
           entry: "http://localhost:5002/remoteEntry.js",
+        },
+        cart: {
+          type: "module",
+          name: "cart_app",
+          entry: "http://localhost:5003/remoteEntry.js",
         },
       },
       // shared: ["react", "react-dom"],
@@ -31,6 +39,9 @@ export default defineConfig({
         "react-dom": {
           singleton: true,
           requiredVersion: "^19.3.1",
+        },
+        "react-redux": {
+          singleton: true,
         },
       },
       dev: {

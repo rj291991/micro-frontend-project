@@ -11,13 +11,13 @@ export default defineConfig({
       exposes: {
         "./Product": "./src/Product.jsx",
       },
-      // remotes: {
-      //   host: {
-      //     type: "module",
-      //     name: "host_app",
-      //     entry: "http://localhost:5000/remoteEntry.js",
-      //   },
-      // },
+      remotes: {
+        host: {
+          type: "module",
+          name: "host_app",
+          entry: "http://localhost:5000/remoteEntry.js",
+        },
+      },
       shared: {
         react: {
           singleton: true,
@@ -26,6 +26,9 @@ export default defineConfig({
         "react-dom": {
           singleton: true,
           requiredVersion: "^19.3.1",
+        },
+        "react-redux": {
+          singleton: true,
         },
       },
       dev: {
@@ -37,7 +40,7 @@ export default defineConfig({
   server: {
     port: 5002,
     strictPort: true,
-    // origin: "http://localhost:5002",
+    origin: "http://localhost:5002",
   },
   build: {
     target: "esnext",
