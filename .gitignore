@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.mf/
+@mf-types/
+@mf-types.zip
+.env
+.env.*
+!.env.example
+*.log
